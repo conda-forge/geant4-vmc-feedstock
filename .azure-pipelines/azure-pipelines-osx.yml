@@ -58,11 +58,61 @@ jobs:
         store_build_artifacts: false
         tools_install_dir: ~/miniforge3
         vm_image: macOS-15
+      osx_64_clhep2.4.7.2geant411.5.0root_base6.36.14root_cxx_standard20:
+        CONFIG: osx_64_clhep2.4.7.2geant411.5.0root_base6.36.14root_cxx_standard20
+        UPLOAD_PACKAGES: 'True'
+        build_workspace_dir: ~/miniforge3/conda-bld
+        free_disk_space: skip
+        pagefile_size: 0
+        resize_partitions: false
+        store_build_artifacts: false
+        tools_install_dir: ~/miniforge3
+        vm_image: macOS-15
+      osx_64_clhep2.4.7.2geant411.5.0root_base6.38.6root_cxx_standard20:
+        CONFIG: osx_64_clhep2.4.7.2geant411.5.0root_base6.38.6root_cxx_standard20
+        UPLOAD_PACKAGES: 'True'
+        build_workspace_dir: ~/miniforge3/conda-bld
+        free_disk_space: skip
+        pagefile_size: 0
+        resize_partitions: false
+        store_build_artifacts: false
+        tools_install_dir: ~/miniforge3
+        vm_image: macOS-15
+      osx_64_clhep2.4.7.2geant411.5.0root_base6.38.6root_cxx_standard23:
+        CONFIG: osx_64_clhep2.4.7.2geant411.5.0root_base6.38.6root_cxx_standard23
+        UPLOAD_PACKAGES: 'True'
+        build_workspace_dir: ~/miniforge3/conda-bld
+        free_disk_space: skip
+        pagefile_size: 0
+        resize_partitions: false
+        store_build_artifacts: false
+        tools_install_dir: ~/miniforge3
+        vm_image: macOS-15
+      osx_64_clhep2.4.7.2geant411.5.0root_base6.40.4root_cxx_standard20:
+        CONFIG: osx_64_clhep2.4.7.2geant411.5.0root_base6.40.4root_cxx_standard20
+        UPLOAD_PACKAGES: 'True'
+        build_workspace_dir: ~/miniforge3/conda-bld
+        free_disk_space: skip
+        pagefile_size: 0
+        resize_partitions: false
+        store_build_artifacts: false
+        tools_install_dir: ~/miniforge3
+        vm_image: macOS-15
+      osx_64_clhep2.4.7.2geant411.5.0root_base6.40.4root_cxx_standard23:
+        CONFIG: osx_64_clhep2.4.7.2geant411.5.0root_base6.40.4root_cxx_standard23
+        UPLOAD_PACKAGES: 'True'
+        build_workspace_dir: ~/miniforge3/conda-bld
+        free_disk_space: skip
+        pagefile_size: 0
+        resize_partitions: false
+        store_build_artifacts: false
+        tools_install_dir: ~/miniforge3
+        vm_image: macOS-15
   timeoutInMinutes: 360
-  variables: {}
+  variables:
+  - group: anaconda-org
 
   steps:
-  # TODO: Fast finish on azure pipelines?
   - script: |
       export CI=azure
       export CONDA_BLD_PATH=$(build_workspace_dir)
