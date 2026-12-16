@@ -1,0 +1,26 @@
+--- a/source/run/src/TGeant4.cxx
++++ b/source/run/src/TGeant4.cxx
+@@ -248,6 +248,12 @@
+     fgMasterApplicationInstance = 0;
+   }
+ 
++  // Delete the visualization managers before the run manager: deleting the
++  // run manager deletes the G4UImanager, which ~G4VisManager still uses.
++  if (isMaster) {
++    delete fVisManager;
++    delete fVisExecutive;
++  }
+   delete fRunManager;
+   delete fStateManager;
+   if (isMaster) {
+@@ -256,10 +262,6 @@
+     delete fPhysicsManager;
+   }
+   delete fStepManager;
+-  if (isMaster) {
+-    delete fVisManager;
+-    delete fVisExecutive;
+-  }
+   // G4cout << "TGeant4::~TGeant4 done " << this << G4endl;
+ }
+ 

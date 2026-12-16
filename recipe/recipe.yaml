@@ -8,9 +8,14 @@ package:
 source:
   url: https://github.com/vmc-project/geant4_vmc/archive/refs/tags/v${{ version | replace(".0", "") | replace(".", "-") }}.tar.gz
   sha256: 5fc038ef63739bd7a7bf63e43589af020e37dc2154512619d11a6bed31fbe7b8
+  patches:
+    # ~TGeant4 deleted the run manager (and with it the G4UImanager) before
+    # the vis managers; ~G4VisManager then dereferences the null UI manager,
+    # which segfaults at exit since Geant4 11.5.0.
+    - 0001-delete-vis-managers-before-run-manager.patch
 
 build:
-  number: 4
+  number: 5
   skip:
     - win
     # TG4SDManager.cxx calls G4VScoringMesh::GetMFD, which Geant4 only grew in
