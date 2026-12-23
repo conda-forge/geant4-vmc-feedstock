@@ -1,5 +1,5 @@
 context:
-  version: "6-9"
+  version: "6.9.0"
 
 package:
   name: geant4-vmc
@@ -8,11 +8,6 @@ package:
 source:
   url: https://github.com/vmc-project/geant4_vmc/archive/refs/tags/v${{ version | replace(".0", "") | replace(".", "-") }}.tar.gz
   sha256: bad469993e125574fa54958b1d75c37dd5273fddecccf8704497a3839d34eae4
-  patches:
-    # ~TGeant4 deleted the run manager (and with it the G4UImanager) before
-    # the vis managers; ~G4VisManager then dereferences the null UI manager,
-    # which segfaults at exit since Geant4 11.5.0.
-    - 0001-delete-vis-managers-before-run-manager.patch
 
 build:
   number: 0
